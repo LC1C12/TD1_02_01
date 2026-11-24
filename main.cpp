@@ -9,6 +9,8 @@ const char kWindowTitle[] = "1247_PPPPPPPP";
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 {
 
+	//Test
+
 	// ライブラリの初期化
 	Novice::Initialize(kWindowTitle, 1440, 900);
 
