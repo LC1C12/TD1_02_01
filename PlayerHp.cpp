@@ -1,0 +1,47 @@
+#include <Novice.h>
+#include "PlayerHp.h"
+
+PlayerHp::PlayerHp() 
+{
+	position_.x = 0.0f;
+	position_.y = 0.0f;
+	size_.x = 500.0f;
+	size_.y = 45.0f;
+	rate_ = 1.0f;
+	gaugeColor_ = 0x8CE63CFF;
+	gaugeBackGroundColor_ = 0x00FFFFFF;
+}
+
+void PlayerHp::Update(const char keys[256], const char preKeys[256])
+{
+	if (keys[DIK_F] && !preKeys[DIK_F])
+	{
+
+	}
+}
+
+void PlayerHp::Draw()
+{
+	Novice::DrawBox
+	(
+		static_cast<int>(position_.x),
+		static_cast<int>(position_.y),
+		static_cast<int>(size_.x),
+		static_cast<int>(size_.y),
+		0.0f,
+		gaugeBackGroundColor_,
+		kFillModeSolid
+	);
+
+	// ゲージの残り時間を描画
+	Novice::DrawBox
+	(
+		static_cast<int>(position_.x),
+		static_cast<int>(position_.y),
+		static_cast<int>(size_.x),
+		static_cast<int>(size_.y),
+		0.0f,
+		gaugeColor_,
+		kFillModeSolid
+	);
+}

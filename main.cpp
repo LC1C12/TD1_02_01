@@ -2,17 +2,17 @@
 #include <stdio.h>
 #include "Player.h"
 #include "Boss.h"
+#include "PlayerHp.h"
 
 const char kWindowTitle[] = "1247_PPPPPPPP";
 
 // Windowsアプリでのエントリーポイント(main関数)
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 {
-
-	//Test
-
 	// ライブラリの初期化
-	Novice::Initialize(kWindowTitle, 1440, 900);
+	Novice::Initialize(kWindowTitle, 1920, 1080);
+
+	Novice::SetWindowMode(kFullscreen);
 
 	// キー入力結果を受け取る箱
 	char keys[256] = { 0 };
@@ -20,6 +20,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 
 	// プレイヤーの作成
 	Player player;
+
+	PlayerHp playerHp;
 	// ボスの作成
 	Boss boss;
 
@@ -58,13 +60,15 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 		///
 
 		// 背景の描画
-		Novice::DrawBox(0, 0, 1440, 900, 0.0f, BLACK, kFillModeSolid);
+		Novice::DrawBox(0, 0, 1920, 1080, 0.0f, BLACK, kFillModeSolid);
 
 		// プレイヤーの描画
 		player.Draw();
 
 		// ボスの描画
 		boss.Draw();
+
+		playerHp.Draw();
 
 		///
 		/// ↑描画処理ここまで
