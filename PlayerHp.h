@@ -11,7 +11,7 @@ public:
 private:
 	Vector2 position_;
 	Vector2 size_;
-	float rate_;
+	float hpRate_;
 	unsigned int gaugeColor_;
 	unsigned int gaugeBackGroundColor_;
 };

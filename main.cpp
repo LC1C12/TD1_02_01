@@ -47,6 +47,8 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			boss.TakeDamage(10);
 		}
 
+		playerHp.Update(keys, preKeys);
+
 		// ボスの更新
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());
