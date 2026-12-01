@@ -1,5 +1,4 @@
 #pragma once
-
 // 突進攻撃クラスを使用するために読み込む
 #include "Rush.h"
 
