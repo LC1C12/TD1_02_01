@@ -34,6 +34,18 @@
     <ClCompile Include="main.cpp">
       <Filter>CPPファイル</Filter>
     </ClCompile>
+    <ClCompile Include="Boss_Attack_Effect.cpp">
+      <Filter>CPPファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="BossAttack.cpp">
+      <Filter>CPPファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Rush.cpp">
+      <Filter>CPPファイル\BossAttackFire</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>CPPファイル\BossAttackFire</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -125,6 +137,12 @@
     </ClInclude>
     <ClInclude Include="Vector2.h">
       <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="BossAttack.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Rush.h">
+      <Filter>ヘッダーファイル\BossAttackFire</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
