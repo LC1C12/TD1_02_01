@@ -3,7 +3,6 @@
 // 突進攻撃クラスを使用するために読み込む
 #include "Rush.h"
 
-
 // ボスの攻撃種類
 enum AttackType
 {
