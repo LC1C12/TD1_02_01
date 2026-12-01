@@ -5,97 +5,88 @@
 
 Energy::Energy()
 {
-
-	InitialValueEnergy_ = 0.0f;//初期値
-	CurrentValueEnergy_ = 0.0f;//現在値
-	MaximumValueEnergy_ = 100.0f;//最大値
-	BaseAdditiveValue_ = 0.1f;//基礎加算値
+	position_.x = 1720.0f;
+	position_.y = 150.0f;
+	size_.x = 40.0f;
+	size_.y = 800.0f;
+    InitialValueEnergy_ = 0.0f;
+    CurrentValueEnergy_ = InitialValueEnergy_;
+    MaximumValueEnergy_ = 100.0f;
+    BaseAdditiveValue_ = 0.1f;
+    energyRate_ = 0.0f;
+    gaugeColor_ = 0xFF2040FF;
+    gaugeBackGroundColor_ = 0x404040FF;
 }
 
 // エネルギーの自然回復
 void Energy::Update()
 {
-	CurrentValueEnergy_ += BaseAdditiveValue_;
+    CurrentValueEnergy_ += BaseAdditiveValue_;
 
-	if (CurrentValueEnergy_ > MaximumValueEnergy_)
-	{
-		CurrentValueEnergy_ = MaximumValueEnergy_;
-	}
+    if (CurrentValueEnergy_ > MaximumValueEnergy_)
+    {
+        CurrentValueEnergy_ = MaximumValueEnergy_;
+    }
+
+    // エネルギーの割合
+    energyRate_ = CurrentValueEnergy_ / MaximumValueEnergy_;
 }
 
 // エネルギーが足りているか確認
 bool Energy::CanUse(float amount) const
 {
-	return CurrentValueEnergy_ >= amount;
+    return CurrentValueEnergy_ >= amount;
 }
 
 // エネルギーの消費
 void Energy::Consume(float amount)
 {
-	CurrentValueEnergy_ -= amount;
+    CurrentValueEnergy_ -= amount;
 
-	if (CurrentValueEnergy_ < 0.0f)
-	{
-		CurrentValueEnergy_ = 0.0f;
-	}
+    if (CurrentValueEnergy_ < 0.0f)
+    {
+        CurrentValueEnergy_ = 0.0f;
+    }
+
+    energyRate_ = CurrentValueEnergy_ / MaximumValueEnergy_;
 }
 
-
+// エネルギーバーの描画
 void Energy::Draw()
 {
-	// ------------------------------
-	// ボスのHPバー
-	// ------------------------------
+    // ゲージの背景
+    Novice::DrawBox
+    (
+        static_cast<int>(position_.x),
+        static_cast<int>(position_.y),
+        static_cast<int>(size_.x),
+        static_cast<int>(size_.y),
+        0.0f,
+        gaugeBackGroundColor_,
+        kFillModeSolid
+    );
 
-	// HPバーの位置
-	int hpBarX = 1720;
-	int hpBarY = 150;
+    // ゲージの残量
+    Novice::DrawBox
+    (
+        static_cast<int>(position_.x),
+        static_cast<int>(position_.y + size_.y * (1.0f - energyRate_)),
+        static_cast<int>(size_.x),
+        static_cast<int>(size_.y * energyRate_),
+        0.0f,
+        gaugeColor_,
+        kFillModeSolid
+    );
 
-	// HPバーの大きさ
-	int hpBarWidth = 40;
-	int hpBarHeight = 800;
-
-	// 現在のHPの割合を計算
-	float hpRate = static_cast<float>(CurrentValueEnergy_) / MaximumValueEnergy_;
-	// 現在のHPに合わせてバーの幅を計算
-	int currentHpHeight = static_cast<int>((hpBarHeight * hpRate) * -1);
-
-	//エネルギーバーの背景（黒）
-	Novice::DrawBox
-	(
-		hpBarX,
-		hpBarY,
-		hpBarWidth,
-		hpBarHeight,
-		0.0f,
-		0x404040FF,
-		kFillModeSolid
-	);
-
-	// エネルギーの残量（赤）
-	Novice::DrawBox
-	(
-		hpBarX,
-		hpBarY + hpBarHeight,
-		hpBarWidth,
-		currentHpHeight,
-		0.0f,
-		0xFF2040FF,
-		kFillModeSolid
-	);
-
-	// HPバーの白い枠線
-	Novice::DrawBox
-	(
-		hpBarX,
-		hpBarY,
-		hpBarWidth,
-		hpBarHeight,
-		0.0f,
-		WHITE,
-		kFillModeWireFrame
-	);
-
-
-
+    // ゲージの枠線
+    Novice::DrawBox
+    (
+        static_cast<int>(position_.x),
+        static_cast<int>(position_.y),
+        static_cast<int>(size_.x),
+        static_cast<int>(size_.y),
+        0.0f,
+        WHITE,
+        kFillModeWireFrame
+    );
 }
