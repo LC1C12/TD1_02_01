@@ -1,5 +1,4 @@
 #pragma once
-
 // 突進攻撃を管理するクラス
 class Rush
 {
