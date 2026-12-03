@@ -1,6 +1,7 @@
 #pragma once
 // 突進攻撃クラスを使用するために読み込む
 #include "Rush.h"
+#include "BulletManager.h"
 
 // ボスの攻撃種類
 enum AttackType
@@ -85,4 +86,6 @@ private:
 	// Beam beam;
 	// Ball ball;
 	// Wave wave;
+
+	BulletManager bulletManager;
 };

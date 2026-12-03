@@ -1,5 +1,4 @@
 #pragma once
-
 #include "BossAttack.h"
 
 // ボスの行動状態

@@ -155,7 +155,8 @@ void Boss::Update(float playerX, float playerY)
         isBlink = (damageTimer / 3) % 2 == 0;
 
         damageTimer--;
-    } else
+    } 
+    else
     {
         shakeX = 0.0f;
         shakeY = 0.0f;
@@ -164,8 +165,8 @@ void Boss::Update(float playerX, float playerY)
 
     // 攻撃の更新
     // RushからBoss本体の座標が変更される
-    attack.Update(x, bossY, playerX, playerY);
-
+        attack.Update(x, bossY, playerX, playerY);
+    
 }
 
 // ボスの行動状態を更新
@@ -214,7 +215,8 @@ void Boss::UpdateState()
             // 登場後は待機状態へ
             state = IDLE;
 
-        } else
+        } 
+        else
         {
             // EaseOutCubic
             float t = 1.0f -

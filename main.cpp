@@ -4,8 +4,6 @@
 #include <time.h>
 #include "Player.h"
 #include "Boss.h"
-#include "Rush.h"
-#include "BossAttack.h"
 
 const char kWindowTitle[] = "1247_PPPPPPPP";
 
@@ -56,11 +54,18 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			boss.StartAttack(ATTACK_RUSH);
 		}
 
+
+		// Oキーを押した瞬間に弾幕攻撃を開始する
+		if (preKeys[DIK_O] == 0 && keys[DIK_O] != 0)
+		{
+			boss.StartAttack(ATTACK_BULLET);
+		}
+
 		// ボスの更新
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());
 
-
+		
 		// デバッグ表示
 		Novice::ScreenPrintf(10, 10, "Boss State: %d", boss.GetState());
 		Novice::ScreenPrintf(10, 30, "Boss X: %.2f", boss.GetX());
