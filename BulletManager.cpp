@@ -1,7 +1,6 @@
 #include "BulletManager.h"
 #include <cmath>
 
-
 // ----------------------------------------
 // コンストラクタ
 // ----------------------------------------
@@ -12,7 +11,6 @@ BulletManager::BulletManager()
 	// 管理するすべての弾丸を初期化する
 	Initialize();
 }
-
 
 // ----------------------------------------
 // デストラクタ
@@ -110,7 +108,7 @@ void BulletManager::ShootRadial(float startX, float startY)
 	// ----------------------------------------
 
 	// 全方位に発射する弾丸の数
-	const int kBulletCount = 16;
+	const int kBulletCount = 32;
 
 	// 弾丸が1フレームに移動する距離
 	const float kBulletSpeed = 5.0f;
@@ -145,7 +143,6 @@ void BulletManager::ShootRadial(float startX, float startY)
 		// 360度を2πラジアンとして計算する
 		float angle = 2.0f * kPi * i / kBulletCount;
 
-
 		// ----------------------------------------
 		// 速度を計算する
 		// ----------------------------------------
@@ -162,7 +159,6 @@ void BulletManager::ShootRadial(float startX, float startY)
 		// 90度の場合は下方向に進む
 		// 270度の場合は上方向に進む
 		float speedY = std::sin(angle) * kBulletSpeed;
-
 
 		// ----------------------------------------
 		// 弾丸を発射する
@@ -184,6 +180,135 @@ void BulletManager::ShootRadial(float startX, float startY)
 	}
 }
 
+// ----------------------------------------
+// 扇状弾幕の発射処理
+// ----------------------------------------
+
+void BulletManager::ShootFan(float startX,float startY,float targetX,float targetY)
+{
+	// ----------------------------------------
+	// 弾幕の設定
+	// ----------------------------------------
+
+	// 扇状に発射する弾丸の数
+	const int kBulletCount = 11;
+
+	// 弾丸の移動速度
+	// 全方位弾幕と同じ速度にする
+	const float kBulletSpeed = 5.0f;
+
+	// 扇状弾幕の広がる角度
+	// 左右45度ずつ、合計90度にする
+	const float kFanAngle = 45.0f;
+
+	// 円周率
+	const float kPi = 3.14159265f;
+
+
+	// ----------------------------------------
+	// プレイヤーの方向を計算する
+	// ----------------------------------------
+
+	// ボスからプレイヤーまでの横方向の距離
+	float directionX = targetX - startX;
+
+	// ボスからプレイヤーまでの縦方向の距離
+	float directionY = targetY - startY;
+
+	// atan2を使ってプレイヤーの方向を角度に変換する
+	//
+	// atan2(directionY, directionX)によって、
+	// ボスからプレイヤーに向かう角度を求められる
+	//
+	// 戻り値はラジアンなので、そのまま三角関数に使用できる
+	float centerAngle = std::atan2(directionY, directionX);
+
+
+	// ----------------------------------------
+	// 扇状に弾丸を発射する
+	// ----------------------------------------
+
+	// 度数法で指定した45度をラジアンに変換する
+	float fanAngle = kFanAngle * kPi / 180.0f;
+
+	// 扇の左端から右端までを11発で均等に分割する
+	for (int i = 0; i < kBulletCount; i++)
+	{
+		// 0～1の範囲で弾丸の配置位置を求める
+		//
+		// i = 0  → 0.0
+		// i = 5  → 0.5
+		// i = 10 → 1.0
+		float t = (float)i / (kBulletCount - 1);
+
+		// 左端から右端までの発射角度を求める
+		//
+		// 中心角度を基準に、
+		// 左右45度の範囲に弾丸を配置する
+		float angle = centerAngle - fanAngle + fanAngle * 2.0f * t;
+
+
+		// ----------------------------------------
+		// 弾丸の速度を計算する
+		// ----------------------------------------
+
+		// cosで横方向の速度を計算する
+		float speedX = std::cos(angle) * kBulletSpeed;
+
+		// sinで縦方向の速度を計算する
+		float speedY = std::sin(angle) * kBulletSpeed;
+
+
+		// ----------------------------------------
+		// 弾丸を発射する
+		// ----------------------------------------
+
+		// 計算した角度と速度で弾丸を1発発射する
+		ShootBullet(
+			startX,
+			startY,
+			speedX,
+			speedY
+		);
+	}
+}
+
+// ----------------------------------------
+// 回転弾幕の発射処理
+// ----------------------------------------
+
+void BulletManager::ShootRotate(
+	float startX,
+	float startY,
+	float angle)
+{
+	// ----------------------------------------
+	// 弾丸の設定
+	// ----------------------------------------
+
+	// 弾丸の移動速度
+	// 全方位弾幕・扇状弾幕と同じ速度にする
+	const float kBulletSpeed = 5.0f;
+
+
+	// ----------------------------------------
+	// 弾丸の速度を計算する
+	// ----------------------------------------
+
+	// cosを使って横方向の速度を計算する
+	float speedX = std::cos(angle) * kBulletSpeed;
+
+	// sinを使って縦方向の速度を計算する
+	float speedY = std::sin(angle) * kBulletSpeed;
+
+
+	// ----------------------------------------
+	// 弾丸を発射する
+	// ----------------------------------------
+
+	// 計算した方向と速度で弾丸を1発発射する
+	ShootBullet(startX,startY,speedX,speedY);
+}
 
 // ----------------------------------------
 // 更新処理

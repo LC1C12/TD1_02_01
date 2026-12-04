@@ -55,12 +55,32 @@ public:
 		float speedY
 	);
 
+	// ----------------------------------------
 	// 全方位に弾丸を発射する
-	//
+	//----------------------------------------
+	 
 	// startX、startY：弾幕を発射する中心座標
 	// ボスの座標を渡すことで、ボスを中心に弾丸が広がる
 	void ShootRadial(float startX, float startY);
 
+	// ----------------------------------------
+	// 扇状弾幕の発射処理
+	// ----------------------------------------
+	
+	// プレイヤーの方向を中心に弾丸を扇状に発射する
+	// startX、startY：弾丸を発射するボスの座標
+	// targetX、targetY：弾丸を向けるプレイヤーの座標
+	void ShootFan(float startX,float startY,float targetX,float targetY);
+
+	// ----------------------------------------
+	// 回転弾幕の発射処理
+	// ----------------------------------------
+	
+	// ボスを中心に、時計回りに弾丸を1発ずつ発射する
+	//
+	// startX、startY：弾丸を発射するボスの座標
+	// angle：現在の発射角度（ラジアン）
+	void ShootRotate(float startX,float startY,float angle);
 
 private:
 
@@ -72,7 +92,6 @@ private:
 	static const int kMaxBullets = 200;
 
 	// 複数の弾丸をまとめて保存する配列
-	//
 	// Bullet型のオブジェクトを200個用意する。
 	// それぞれの弾丸は独立した座標・速度・状態を持つ。
 	Bullet bullets[kMaxBullets];

@@ -124,7 +124,7 @@ void Bullet::Draw()
 		static_cast<int>(radius),
 		static_cast<int>(radius),
 		0.0f,
-		0xFFFFFFFF,
+		0xFF2040FF,
 		kFillModeSolid
 	);
 }

@@ -88,4 +88,37 @@ private:
 	// Wave wave;
 
 	BulletManager bulletManager;
+
+	// ----------------------------------------
+	// 回転弾幕の管理
+	// ----------------------------------------
+	
+	// 現在の弾丸の発射角度
+	// ラジアンで管理する
+	float rotateAngle;
+
+	// 弾丸の発射間隔
+	// 6フレームごとに1発発射する
+	int rotateShotInterval;
+
+	// 現在の弾幕が回転弾幕かどうか
+	bool isRotating;
+
+	// 今回の弾丸攻撃で使用するパターン
+	int bulletPattern;
+
+
+	// ----------------------------------------
+	// 回転弾幕の弾数管理
+	// ----------------------------------------
+
+	// 回転弾幕で発射した弾の数
+	int rotateBulletCount;
+
+	// 回転弾幕で発射する弾の最大数
+	static const int kRotateBulletMax = 20;
+
+	// 回転弾幕を何セット実行したか
+	int rotateSetCount;
+
 };

@@ -7,12 +7,20 @@
 
 const char kWindowTitle[] = "1247_PPPPPPPP";
 
+struct WindowsSize
+{
+	int x;
+	int y;
+};
+
+WindowsSize windowsSize = { 1440, 900 };
+
 // Windowsアプリでのエントリーポイント(main関数)
 int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 {
 
 	// ライブラリの初期化
-	Novice::Initialize(kWindowTitle, 1440, 900);
+	Novice::Initialize(kWindowTitle,windowsSize.x,windowsSize.y);
 
 	// 乱数を初期化する
 	srand((unsigned int)time(NULL));

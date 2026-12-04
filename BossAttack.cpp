@@ -1,5 +1,5 @@
-
 #include <Novice.h>
+#include <cstdlib> // rand()を使用するため
 #include "BossAttack.h"
 
 
@@ -15,8 +15,7 @@ BossAttack::BossAttack()
 }
 
 // BossAttackクラスのオブジェクトが破棄されるときに呼ばれる
-BossAttack::~BossAttack()
-{}
+BossAttack::~BossAttack(){}
 
 
 // -------------------------
@@ -34,12 +33,27 @@ void BossAttack::Initialize()
     // 攻撃中ではない状態にする
     isAttacking = false;
 
-
     // 突進攻撃クラスを初期化する
     rush.Initialize();
 
     // 弾丸管理クラスを初期化する
     bulletManager.Initialize();
+
+    // 回転弾幕の初期角度を0度にする
+    rotateAngle = 0.0f;
+
+    // 回転弾幕を使用していない状態にする
+    isRotating = false;
+
+    // 弾丸の発射間隔を6フレームに設定する
+    rotateShotInterval = 6;
+
+    // 回転弾幕で発射した弾の数を初期化する
+    rotateBulletCount = 0;
+
+    // 回転弾幕のセット数を初期化
+    rotateSetCount = 0;
+
 }
 
 
@@ -76,13 +90,18 @@ void BossAttack::Start(AttackType type)
         // 今後、Beamクラスを作成したら追加する
         break;
 
-
     case ATTACK_BULLET:
 
-        // 弾幕攻撃の開始処理
-        // ここに弾幕の開始処理を追加していく
-        break;
+        // 攻撃開始時にランダムでパターンを決定
+        bulletPattern = rand() % 3;
 
+        // 回転弾幕の初期化
+        rotateAngle = 0.0f;
+        isRotating = false;
+        rotateBulletCount = 0;
+        rotateSetCount = 0;
+
+        break;
 
     case ATTACK_WAVE:
 
@@ -157,16 +176,95 @@ void BossAttack::Update(
 
     case ATTACK_BULLET:
 
-        // 攻撃開始から最初の1フレームだけ弾丸を発射する
-        if (attackTimer == 1)
+        // ----------------------------------------
+        // 全方位・扇状弾幕
+        // ----------------------------------------
+
+        // 60フレームごとに3セット発射する
+        if (bulletPattern != 2)
         {
-            // ボスの中心座標から16発の弾丸を一斉発射する
-            bulletManager.ShootRadial(bossX, bossY);
+            if (attackTimer == 1 ||
+                attackTimer == 61 ||
+                attackTimer == 121)
+            {
+                switch (bulletPattern)
+                {
+                case 0:
+                    // 全方位弾幕
+                    bulletManager.ShootRadial(bossX, bossY);
+                    break;
+
+                case 1:
+                    // 扇状弾幕
+                    bulletManager.ShootFan(
+                        bossX, bossY, playerX, playerY
+                    );
+                    break;
+                }
+            }
+        }
+
+
+        // ----------------------------------------
+        // 回転弾幕
+        // ----------------------------------------
+
+        // 回転弾幕を開始する
+        if (bulletPattern == 2 && attackTimer == 1)
+        {
+            isRotating = true;
+            rotateAngle = 0.0f;
+            rotateBulletCount = 0;
+            rotateSetCount = 0;
+        }
+
+        // 回転中の場合、6フレームごとに発射
+        if (isRotating && attackTimer % rotateShotInterval == 0)
+        {
+            // 弾丸を発射する
+            bulletManager.ShootRotate(
+                bossX, bossY, rotateAngle
+            );
+
+            // 発射した弾の数を増やす
+            rotateBulletCount++;
+
+            // 20発で360度回転する
+            rotateAngle += 2.0f * 3.14159265f / kRotateBulletMax;
+
+            // 20発発射したら1セット終了
+            if (rotateBulletCount >= kRotateBulletMax)
+            {
+                // 終了したセット数を増やす
+                rotateSetCount++;
+
+                // 次のセットに備えて初期化
+                rotateBulletCount = 0;
+                rotateAngle = 0.0f;
+
+                // 3セット終了したら回転を止める
+                if (rotateSetCount >= 3)
+                {
+                    isRotating = false;
+                }
+            }
+        }
+
+
+        // ----------------------------------------
+        // 攻撃終了処理
+        // ----------------------------------------
+
+        // 回転弾幕は360フレーム、その他は180フレーム
+        if ((bulletPattern == 2 && attackTimer >= 360) ||
+            (bulletPattern != 2 && attackTimer >= 180))
+        {
+            isAttacking = false;
+            attackType = ATTACK_NONE;
+            isRotating = false;
         }
 
         break;
-
-
 
     case ATTACK_WAVE:
 

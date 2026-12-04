@@ -3,6 +3,17 @@
 #include <stdlib.h>
 #include "Boss.h"
 
+// Main.cppで定義されている画面サイズの構造体
+struct WindowsSize
+{
+    int x;
+    int y;
+};
+
+// Main.cppで定義されている画面サイズを参照する
+extern WindowsSize windowsSize;
+
+
 // コンストラクタ
 Boss::Boss()
 {
@@ -71,11 +82,47 @@ void Boss::Initialize()
 // 攻撃開始
 void Boss::StartAttack(AttackType type)
 {
-    // すでに攻撃中でなければ攻撃を開始する
-    if (!attack.IsAttacking())
+    // すでに攻撃中なら開始しない
+    if (attack.IsAttacking())
     {
-        attack.Start(type);
+        return;
     }
+
+    // 弾丸攻撃の場合
+    if (type == ATTACK_BULLET)
+    {
+        // ボスの半径
+        const int kRadius = 190;
+
+        // 画面の左端・右端から半径分の余白を取る
+        const int minX = kRadius;
+        const int maxX = windowsSize.x - kRadius;
+
+        // 画面の上端・下端から半径分の余白を取る
+        const int minY = kRadius;
+        const int maxY = windowsSize.y - kRadius;
+
+        // ランダムな座標を設定
+        x = (float)(rand() % (maxX - minX + 1) + minX);
+        bossY = (float)(rand() % (maxY - minY + 1) + minY);
+
+        // 眼球をボスの中心に戻す
+        eyeX = x;
+        eyeY = bossY;
+
+        // ボスを表示する
+        isStarted = true;
+
+        // 通常状態にする
+        state = IDLE;
+
+        // 時間をリセット
+        stateTimer = 0;
+        moveTime = 0.0f;
+    }
+
+    // 座標を決めてから攻撃を開始
+    attack.Start(type);
 }
 
 // ボスの更新処理
@@ -304,7 +351,8 @@ void Boss::UpdateState()
             endY = -300.0f;
 
             state = EXIT;
-        } else
+        } 
+        else
         {
             float t = easingTimer * easingTimer;
 
@@ -326,7 +374,8 @@ void Boss::UpdateState()
 
             // 行動終了
             isStarted = false;
-        } else
+        }
+        else
         {
             float t =
                 easingTimer * easingTimer * easingTimer;
@@ -456,8 +505,7 @@ void Boss::Draw()
         float hpRate = (float)hp / maxHp;
 
         // HPに合わせてバーの幅を計算
-        int currentHpWidth =
-            (int)(hpBarWidth * hpRate);
+        int currentHpWidth = (int)(hpBarWidth * hpRate);
 
         // HPバーの背景
         Novice::DrawBox(
