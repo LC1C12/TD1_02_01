@@ -52,6 +52,9 @@
     <ClCompile Include="BulletManager.cpp">
       <Filter>CPPファイル\BossAttack</Filter>
     </ClCompile>
+    <ClCompile Include="Wave.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -154,6 +157,9 @@
       <Filter>ヘッダーファイル\BossAttack</Filter>
     </ClInclude>
     <ClInclude Include="BulletManager.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Wave.h">
       <Filter>ヘッダーファイル\BossAttack</Filter>
     </ClInclude>
   </ItemGroup>

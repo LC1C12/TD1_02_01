@@ -69,6 +69,12 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			boss.StartAttack(ATTACK_BULLET);
 		}
 
+		// Iキーを押した瞬間に衝撃波攻撃を開始する
+		if (preKeys[DIK_I] == 0 && keys[DIK_I] != 0)
+		{
+			boss.StartAttack(ATTACK_WAVE);
+		}
+
 		// ボスの更新
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());

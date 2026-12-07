@@ -54,6 +54,14 @@ void BossAttack::Initialize()
     // 回転弾幕のセット数を初期化
     rotateSetCount = 0;
 
+    // 3個の衝撃波を初期化する
+    for (int i = 0; i < 3; i++)
+    {
+        waves[i].Initialize();
+
+        // まだ衝撃波を発生させていない状態にする
+        waveSpawned[i] = false;
+    }
 }
 
 
@@ -105,10 +113,25 @@ void BossAttack::Start(AttackType type)
 
     case ATTACK_WAVE:
 
+        // ----------------------------------------
         // 衝撃波攻撃の開始処理
-        // 今後、Waveクラスを作成したら追加する
-        break;
+        // ----------------------------------------
 
+        // 衝撃波を3個分準備する
+        for (int i = 0; i < 3; i++)
+        {
+            // ランダムな発生位置を決める
+            // X座標：200～1239
+            waveX[i] = 200.0f + (rand() % 1040);
+
+            // Y座標：150～749
+            waveY[i] = 150.0f + (rand() % 600);
+
+            // まだ発生していない状態にする
+            waveSpawned[i] = false;
+        }
+
+        break;
 
     default:
 
@@ -266,12 +289,61 @@ void BossAttack::Update(
 
         break;
 
+
     case ATTACK_WAVE:
+    {
+        // ----------------------------------------
+        // 衝撃波の発生処理
+        // ----------------------------------------
 
-        // 衝撃波攻撃の更新処理
-        // 今後、Waveクラスを作成したら追加する
+        // 3個の衝撃波を時間差で発生させる
+        for (int i = 0; i < 3; i++)
+        {
+            // 60フレームごとに次の衝撃波を発生させる
+            // 1個目：1フレーム目
+            // 2個目：61フレーム目
+            // 3個目：121フレーム目
+            if (attackTimer == 1 + i * 60)
+            {
+                // 衝撃波を発生させる
+                waves[i].Start(waveX[i], waveY[i]);
+
+                // 発生済みの状態にする
+                waveSpawned[i] = true;
+            }
+
+            // 発生済みの衝撃波だけを更新する
+            if (waveSpawned[i])
+            {
+                waves[i].Update();
+            }
+        }
+
+        // ----------------------------------------
+        // 攻撃終了判定
+        // ----------------------------------------
+
+        // 3個すべての衝撃波が消えたか確認する
+        bool allFinished = true;
+
+        for (int i = 0; i < 3; i++)
+        {
+            // まだ発生していない、または活動中なら終了していない
+            if (!waveSpawned[i] || waves[i].IsActive())
+            {
+                allFinished = false;
+            }
+        }
+
+        // 3個すべてが終了したら攻撃を終了する
+        if (allFinished)
+        {
+            isAttacking = false;
+            attackType = ATTACK_NONE;
+        }
+
         break;
-
+    }
 
     default:
 
@@ -322,13 +394,22 @@ void BossAttack::Draw()
         // 弾丸自体は関数の最初で描画済み
         break;
 
-
     case ATTACK_WAVE:
 
-        // 衝撃波攻撃の描画処理
-        // 今後、Waveクラスを作成したら追加する
-        break;
+        // ----------------------------------------
+        // 衝撃波の描画処理
+        // ----------------------------------------
 
+        // 発生済みの衝撃波を描画する
+        for (int i = 0; i < 3; i++)
+        {
+            if (waveSpawned[i])
+            {
+                waves[i].Draw();
+            }
+        }
+
+        break;
 
     default:
 

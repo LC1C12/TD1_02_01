@@ -2,6 +2,7 @@
 // 突進攻撃クラスを使用するために読み込む
 #include "Rush.h"
 #include "BulletManager.h"
+#include "Wave.h"
 
 // ボスの攻撃種類
 enum AttackType
@@ -121,4 +122,17 @@ private:
 	// 回転弾幕を何セット実行したか
 	int rotateSetCount;
 
+	// ----------------------------------------
+	// 衝撃波の管理
+	// ----------------------------------------
+	
+	// 衝撃波を3個管理する
+	Wave waves[3];
+
+	// それぞれの衝撃波を発生させたかどうか
+	bool waveSpawned[3];
+
+	// 衝撃波3個の発生位置を保存する
+	float waveX[3];
+	float waveY[3];
 };
