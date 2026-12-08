@@ -6,6 +6,7 @@
 #include "Boss.h"
 #include "MinionManager.h"
 #include "Minion.h"
+#include "Lezer.h"
 
 const char kWindowTitle[] = "1247_PPPPPPPP";
 
@@ -86,9 +87,17 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			minionManager.Start();
 		}
 		
+
+		// Yキーを押した瞬間にレーザー攻撃を開始
+		if (preKeys[DIK_Y] == 0 && keys[DIK_Y] != 0)
+		{
+			boss.StartAttack(ATTACK_LASER);
+		}
+
 		// ボスの更新
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());
+
 
 		// 雑魚敵の更新
 		minionManager.Update(player);

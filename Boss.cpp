@@ -88,6 +88,28 @@ void Boss::StartAttack(AttackType type)
         return;
     }
 
+    // レーザー攻撃の場合
+    if (type == ATTACK_LASER)
+    {
+        // ボスを画面上部に配置
+        x = 720.0f;
+        bossY = -250.0f;
+
+        // 眼球もボスの中心に配置
+        eyeX = x;
+        eyeY = bossY;
+
+        // ボスを表示する
+        isStarted = true;
+
+        // 通常の行動状態による移動を止める
+        state = ATTACK;
+
+        // 時間をリセット
+        stateTimer = 0;
+        moveTime = 0.0f;
+    }
+
     // 弾丸攻撃の場合
     if (type == ATTACK_BULLET)
     {
@@ -157,7 +179,7 @@ void Boss::StartAttack(AttackType type)
     }
 
     // 座標を決めてから攻撃を開始
-    attack.Start(type);
+    attack.Start(type, x, bossY);
 }
 
 // ボスの更新処理
@@ -297,7 +319,7 @@ void Boss::UpdateState()
             stateTimer = 0;
             state = IDLE;
             // ボスが到着したので雑魚召喚攻撃を開始
-            attack.Start(ATTACK_MINION);
+            attack.Start(ATTACK_MINION, x, bossY);
         } 
         else
         {
