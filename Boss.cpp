@@ -6,8 +6,8 @@
 // Main.cppで定義されている画面サイズの構造体
 struct WindowsSize
 {
-    int x;
     int y;
+    int x;
 };
 
 // Main.cppで定義されている画面サイズを参照する
