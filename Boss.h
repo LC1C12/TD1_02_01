@@ -10,7 +10,9 @@ enum BossState
     IDLE,
     RETURN_EYE,
     EXIT_PREPARE,
-    EXIT
+    EXIT,
+    // 雑魚召喚攻撃専用の登場演出
+    MINION_ENTER
 };
 
 class Boss
@@ -65,6 +67,12 @@ private:
     float easingTimer;
     float startY;
     float endY;
+
+    // 雑魚召喚攻撃の登場演出用
+    float minionStartX;
+    float minionStartY;
+    float minionEndX;
+    float minionEndY;
 
     // 画面内移動用
     float moveTime;

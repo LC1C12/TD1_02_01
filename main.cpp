@@ -4,6 +4,8 @@
 #include <time.h>
 #include "Player.h"
 #include "Boss.h"
+#include "MinionManager.h"
+#include "Minion.h"
 
 const char kWindowTitle[] = "1247_PPPPPPPP";
 
@@ -34,6 +36,10 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 	// ボスの作成
 	Boss boss;
 
+	// 雑魚敵管理クラスの作成
+	MinionManager minionManager;
+	minionManager.Initialize();
+
 	// ウィンドウの×ボタンが押されるまでループ
 	while (Novice::ProcessMessage() == 0)
 	{
@@ -62,7 +68,6 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			boss.StartAttack(ATTACK_RUSH);
 		}
 
-
 		// Oキーを押した瞬間に弾幕攻撃を開始する
 		if (preKeys[DIK_O] == 0 && keys[DIK_O] != 0)
 		{
@@ -75,10 +80,18 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			boss.StartAttack(ATTACK_WAVE);
 		}
 
+		// Uキーを押した瞬間に雑魚敵召喚攻撃を開始
+		if (preKeys[DIK_U] == 0 && keys[DIK_U] != 0)
+		{
+			minionManager.Start();
+		}
+		
 		// ボスの更新
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());
 
+		// 雑魚敵の更新
+		minionManager.Update(player);
 		
 		// デバッグ表示
 		Novice::ScreenPrintf(10, 10, "Boss State: %d", boss.GetState());
@@ -101,6 +114,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 
 		// ボスの描画
 		boss.Draw();
+
+		// 雑魚敵と弾丸の描画
+		minionManager.Draw();
 
 		///
 		/// ↑描画処理ここまで

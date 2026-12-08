@@ -191,7 +191,11 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClCompile Include="Bullet.cpp" />
     <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp" />
+    <ClCompile Include="Lezer.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Minion.cpp" />
+    <ClCompile Include="MinionBullet.cpp" />
+    <ClCompile Include="MinionManager.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Rush.cpp" />
     <ClCompile Include="Wave.cpp" />
@@ -228,6 +232,10 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="C:\KamataEngine\DirectXGame\input\Input.h" />
     <ClInclude Include="C:\KamataEngine\DirectXGame\scene\GameScene.h" />
     <ClInclude Include="C:\KamataEngine\Adapter\Novice.h" />
+    <ClInclude Include="Lezer.h" />
+    <ClInclude Include="Minion.h" />
+    <ClInclude Include="MinionBullet.h" />
+    <ClInclude Include="MinionManager.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Rush.h" />
     <ClInclude Include="Vector2.h" />

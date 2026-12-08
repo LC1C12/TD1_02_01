@@ -121,6 +121,41 @@ void Boss::StartAttack(AttackType type)
         moveTime = 0.0f;
     }
 
+    // 雑魚召喚攻撃の場合
+    if (type == ATTACK_MINION)
+    {
+        // 画面上端の外側を開始位置にする
+        minionStartX = 640.0f;
+        minionStartY = -300.0f;
+
+        // 画面中央を終了位置にする
+        minionEndX = 640.0f;
+        minionEndY = 360.0f;
+
+        // ボスを開始位置に配置
+        x = minionStartX;
+        bossY = minionStartY;
+
+        // 眼球もボスの中心に配置
+        eyeX = x;
+        eyeY = bossY;
+
+        // イージングをリセット
+        easingTimer = 0.0f;
+
+        // 雑魚召喚専用の登場状態にする
+        state = MINION_ENTER;
+
+        // ボスを表示する
+        isStarted = true;
+
+        // 状態時間をリセット
+        stateTimer = 0;
+
+        // ここではまだ攻撃を開始しない
+        return;
+    }
+
     // 座標を決めてから攻撃を開始
     attack.Start(type);
 }
@@ -239,6 +274,43 @@ void Boss::UpdateState()
             state = ENTER;
         }
         break;
+
+    // 雑魚召喚攻撃専用の登場演出
+    case MINION_ENTER:
+    {
+        // 登場演出の時間を進める
+        easingTimer += 0.025f;
+
+        if (easingTimer >= 1.0f)
+        {
+            easingTimer = 1.0f;
+
+            // 最終位置に固定
+            x = minionEndX;
+            bossY = minionEndY;
+
+            // 眼球もボスの中心に合わせる
+            eyeX = x;
+            eyeY = bossY;
+
+            // 登場演出終了
+            stateTimer = 0;
+            state = IDLE;
+            // ボスが到着したので雑魚召喚攻撃を開始
+            attack.Start(ATTACK_MINION);
+        } 
+        else
+        {
+            // EaseOutCubic
+            float t = 1.0f - powf(1.0f - easingTimer, 3.0f);
+
+            // 開始位置から終了位置へ移動
+            x = minionStartX + (minionEndX - minionStartX) * t;
+            bossY = minionStartY + (minionEndY - minionStartY) * t;
+        }
+
+        break;
+    }
 
     case ENTER:
 

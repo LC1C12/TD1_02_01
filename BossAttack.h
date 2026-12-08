@@ -11,9 +11,9 @@ enum AttackType
 	ATTACK_NONE,  // 攻撃なし
 	ATTACK_BEAM,  // ビーム攻撃
 	ATTACK_BULLET,  // 球攻撃
-	ATTACK_WAVE   // 衝撃波攻撃
+	ATTACK_WAVE,   // 衝撃波攻撃
+	ATTACK_MINION  // 雑魚召喚攻撃
 };
-
 
 class BossAttack
 {
