@@ -77,6 +77,9 @@ void Boss::Initialize()
 
     // キー入力
     preLKey = 0;
+
+    // 幻影の初期化
+    illusion.Initialize();
 }
 
 // 攻撃開始
@@ -270,6 +273,9 @@ void Boss::Update(float playerX, float playerY)
     // 攻撃の更新
     // RushからBoss本体の座標が変更される
         attack.Update(x, bossY, playerX, playerY);
+
+        // 幻影の更新
+        illusion.Update();
     
 }
 
@@ -483,31 +489,72 @@ void Boss::UpdateState()
 // ボスにダメージを与える
 void Boss::TakeDamage(int damage)
 {
-    // HPを減らす
+    // 幻影攻撃中は番号指定のダメージ処理を使う
+    if (illusion.IsActive())
+    {
+        return;
+    }
+
+    ApplyDamage(damage);
+}
+
+// 実際のダメージ処理
+void Boss::ApplyDamage(int damage)
+{
     hp -= damage;
 
-    // HPが0より小さくならないようにする
     if (hp < 0)
     {
         hp = 0;
     }
 
-    // ダメージ演出を開始
+    // ダメージ演出
     damageTimer = damageDuration;
 }
+
+// 幻影へのダメージ
+void Boss::TakeDamageToIllusion(int index, int damage)
+{
+    // 本物に当たった場合だけtrueになる
+    if (illusion.TakeDamage(index, damage))
+    {
+        // ボス本体のHPを減らす
+        ApplyDamage(damage);
+    }
+}
+
+// 幻影攻撃中か取得
+bool Boss::IsIllusionActive() const
+{
+    return illusion.IsActive();
+}
+
+// 幻影のX座標
+float Boss::GetIllusionX(int index) const
+{
+    return illusion.GetX(index);
+}
+
+// 幻影のY座標
+float Boss::GetIllusionY(int index) const
+{
+    return illusion.GetY(index);
+}
+
 
 // ボスの描画
 void Boss::Draw()
 {
-    // 行動開始前かつ攻撃中でない場合は描画しない
-    if (!isStarted && !attack.IsAttacking())
+    // 行動開始前かつ攻撃中でなく、幻影攻撃中でもない場合は描画しない
+    if (!isStarted && !attack.IsAttacking() && !illusion.IsActive())
     {
         return;
     }
 
-    // シェイクを加算したボスの座標
+    // 通常のボスを描画
     int bossDrawX = (int)x + (int)shakeX;
     int bossDrawY = (int)bossY + (int)shakeY;
+
 
     if (!isBlink)
     {
@@ -578,6 +625,9 @@ void Boss::Draw()
         }
     }
 
+    // 幻影3体を描画
+    illusion.Draw();
+
     // 攻撃描画
     // ボス本体が点滅していても攻撃は描画する
     attack.Draw();
@@ -634,4 +684,69 @@ void Boss::Draw()
             kFillModeWireFrame
         );
     }
+}
+
+
+// 幻影攻撃を抽選して開始
+bool Boss::TryStartIllusion()
+{
+    // すでに幻影攻撃中なら開始しない
+    if (illusion.IsActive())
+    {
+        return false;
+    }
+
+    // ボスが行動開始していなければ開始しない
+    if (!isStarted)
+    {
+        return false;
+    }
+
+    // 通常攻撃中なら開始しない
+    if (attack.IsAttacking())
+    {
+        return false;
+    }
+
+    // 30%の確率で発生
+    if (rand() % 100 >= 30)
+    {
+        return false;
+    }
+
+    // 幻影攻撃開始
+    illusion.Start(x, bossY);
+
+    return true;
+}
+
+//デバック用
+// 幻影攻撃開始
+void Boss::StartIllusionDebug()
+{
+    // すでに幻影攻撃中なら何もしない
+    if (illusion.IsActive())
+    {
+        return;
+    }
+
+    // ボスを画面上部に配置
+    x = 640.0f;
+    bossY = -250.0f;
+
+    // 眼球もボスの中心に配置
+    eyeX = x;
+    eyeY = bossY;
+
+    // 登場演出を初期化
+    easingTimer = 0.0f;
+    startY = -250.0f;
+    endY = 360.0f;
+
+    // 登場状態にする
+    isStarted = true;
+    state = ENTER;
+
+    // 幻影3体を開始
+    illusion.Start(x, 360.0f);
 }

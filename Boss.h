@@ -1,5 +1,6 @@
 #pragma once
 #include "BossAttack.h"
+#include "Illusion.h"
 
 // ボスの行動状態
 enum BossState
@@ -33,6 +34,21 @@ public:
     int GetState() const { return state; }
     float GetX() const { return x; }
     float GetY() const { return bossY; }
+
+    // 幻影攻撃を抽選して開始
+    bool TryStartIllusion();
+
+    // 幻影攻撃中か取得
+    bool IsIllusionActive() const;
+
+    // 幻影の座標取得
+    float GetIllusionX(int index) const;
+    float GetIllusionY(int index) const;
+
+    // 幻影への攻撃
+    void TakeDamageToIllusion(int index, int damage);
+
+    void StartIllusionDebug();
 
 private:
     // ボス本体の座標
@@ -89,4 +105,9 @@ private:
     // 攻撃管理クラス
     BossAttack attack;
 
+    // 幻影管理クラス
+    Illusion illusion;
+
+    // ダメージ処理
+    void ApplyDamage(int damage);
 };

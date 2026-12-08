@@ -98,14 +98,35 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 		// プレイヤーの座標をボスに渡す
 		boss.Update(player.GetX(), player.GetY());
 
-
 		// 雑魚敵の更新
 		minionManager.Update(player);
 		
+		// Tキーを押した瞬間に幻影攻撃を開始
+		if (preKeys[DIK_T] == 0 && keys[DIK_T] != 0)
+		{
+			boss.StartIllusionDebug();
+		}
+
 		// デバッグ表示
 		Novice::ScreenPrintf(10, 10, "Boss State: %d", boss.GetState());
 		Novice::ScreenPrintf(10, 30, "Boss X: %.2f", boss.GetX());
 		Novice::ScreenPrintf(10, 50, "Boss Y: %.2f", boss.GetY());
+
+		// 幻影攻撃の状態
+		Novice::ScreenPrintf(10, 70,"Illusion Active: %d",boss.IsIllusionActive());
+
+		// 4体の座標
+		for (int i = 0; i < 4; i++)
+		{
+			Novice::ScreenPrintf(
+				10,
+				100 + i * 20,
+				"Illusion %d: X %.1f Y %.1f",
+				i,
+				boss.GetIllusionX(i),
+				boss.GetIllusionY(i)
+			);
+		}
 
 		///
 		/// ↑更新処理ここまで

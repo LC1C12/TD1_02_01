@@ -67,6 +67,9 @@
     <ClCompile Include="Lezer.cpp">
       <Filter>CPPファイル\BossAttack</Filter>
     </ClCompile>
+    <ClCompile Include="Illusion.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -184,6 +187,9 @@
       <Filter>ヘッダーファイル\BossAttack</Filter>
     </ClInclude>
     <ClInclude Include="Lezer.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Illusion.h">
       <Filter>ヘッダーファイル\BossAttack</Filter>
     </ClInclude>
   </ItemGroup>
