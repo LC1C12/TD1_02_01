@@ -17,7 +17,8 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{a27a8907-0aae-474d-ac4a-2856eb4cd857}</ProjectGuid>
+    <ProjectGuid>{A7D691E5-8B88-6273-03C9-8D4150182E93}</ProjectGuid>
+    <ProjectGuid>{A27A8907-0AAE-474D-AC4A-2856EB4CD857}</ProjectGuid>
     <RootNamespace>TD1_02_01</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
@@ -188,21 +189,36 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
   <ItemGroup>
     <ClCompile Include="Barrier.cpp" />
     <ClCompile Include="Boss.cpp" />
+    <ClCompile Include="BossAttack.cpp" />
+    <ClCompile Include="Bullet.cpp" />
+    <ClCompile Include="BulletManager.cpp" />
+    <ClCompile Include="Boss_Background.cpp" />
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp" />
     <ClCompile Include="Energy.cpp" />
     <ClCompile Include="GameClear.cpp" />
     <ClCompile Include="GameOver.cpp" />
     <ClCompile Include="GameTitle.cpp" />
+    <ClCompile Include="Illusion.cpp" />
+    <ClCompile Include="Lezer.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Minion.cpp" />
+    <ClCompile Include="MinionBullet.cpp" />
+    <ClCompile Include="MinionManager.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerBullet.cpp" />
     <ClCompile Include="PlayerHp.cpp" />
     <ClCompile Include="PlayerMoveEffect.cpp" />
+    <ClCompile Include="Rush.cpp" />
+    <ClCompile Include="Wave.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\DirectXGame\3d\Camera.h" />
     <ClInclude Include="Barrier.h" />
     <ClInclude Include="Boss.h" />
+    <ClInclude Include="BossAttack.h" />
+    <ClInclude Include="Bullet.h" />
+    <ClInclude Include="BulletManager.h" />
+    <ClInclude Include="Boss_Background.h" />
     <ClInclude Include="C:\KamataEngine\DirectXGame\base\StringUtility.h" />
     <ClInclude Include="C:\KamataEngine\DirectXGame\math\Matrix4x4.h" />
     <ClInclude Include="C:\KamataEngine\DirectXGame\math\Vector2.h" />
@@ -237,7 +253,15 @@ copy "$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\dxil.dll" "$(TargetDir)dx
     <ClInclude Include="PlayerBullet.h" />
     <ClInclude Include="PlayerHp.h" />
     <ClInclude Include="PlayerMoveEffect.h" />
+    <ClInclude Include="Illusion.h" />
+    <ClInclude Include="Lezer.h" />
+    <ClInclude Include="Minion.h" />
+    <ClInclude Include="MinionBullet.h" />
+    <ClInclude Include="MinionManager.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="Rush.h" />
     <ClInclude Include="Vector2.h" />
+    <ClInclude Include="Wave.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

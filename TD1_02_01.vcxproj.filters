@@ -20,6 +20,12 @@
     <Filter Include="CPPファイル">
       <UniqueIdentifier>{0761430d-7b29-4965-8318-cfe21114e167}</UniqueIdentifier>
     </Filter>
+    <Filter Include="CPPファイル\BossAttack">
+      <UniqueIdentifier>{dd679beb-ba45-4910-9e1d-732eba889a60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダーファイル\BossAttack">
+      <UniqueIdentifier>{ebeed0bc-6591-4492-8255-69643c46ca1c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="C:\KamataEngine\Adapter\Novice.cpp">
@@ -57,6 +63,35 @@
     </ClCompile>
     <ClCompile Include="GameOver.cpp">
       <Filter>CPPファイル</Filter>
+    <ClCompile Include="BossAttack.cpp">
+      <Filter>CPPファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Rush.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="Bullet.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="BulletManager.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="Wave.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="Minion.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="MinionBullet.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="MinionManager.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="Lezer.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="Illusion.cpp">
+      <Filter>CPPファイル\BossAttack</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -173,6 +208,35 @@
     </ClInclude>
     <ClInclude Include="GameOver.h">
       <Filter>ヘッダーファイル</Filter>
+    <ClInclude Include="BossAttack.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Rush.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Bullet.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="BulletManager.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Wave.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Minion.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="MinionBullet.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="MinionManager.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Lezer.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="Illusion.h">
+      <Filter>ヘッダーファイル\BossAttack</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
