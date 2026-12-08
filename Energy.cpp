@@ -14,7 +14,7 @@ Energy::Energy()
     MaximumValueEnergy_ = 100.0f;
     BaseAdditiveValue_ = 0.1f;
     energyRate_ = 0.0f;
-    gaugeColor_ = 0xFF2040FF;
+    gaugeColor_ = 0x00FFFFFF;
     gaugeBackGroundColor_ = 0x404040FF;
 }
 

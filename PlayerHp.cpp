@@ -3,8 +3,8 @@
 
 PlayerHp::PlayerHp() 
 {
-	position_.x = 0.0f;
-	position_.y = 0.0f;
+	position_.x = 40.0f;
+	position_.y = 980.0f;
 	size_.x = 500.0f;
 	size_.y = 45.0f;
 	hpRate_ = 1.0f;
@@ -48,5 +48,17 @@ void PlayerHp::Draw()
 		0.0f,
 		gaugeColor_,
 		kFillModeSolid
+	);
+
+	// HPバーの白い外枠
+	Novice::DrawBox
+	(
+		static_cast<int>(position_.x),
+		static_cast<int>(position_.y),
+		static_cast<int>(size_.x),
+		static_cast<int>(size_.y),
+		0.0f,
+		WHITE,
+		kFillModeWireFrame
 	);
 }

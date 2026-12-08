@@ -39,6 +39,8 @@ public:
 	//　テストプレイ用の関数ですあとで消すよ
 	void TakeDamage(int damage);
 
+	bool IsDead() const;
+
 private:
 
 	// ボス本体の中心座標

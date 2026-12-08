@@ -49,6 +49,12 @@
     <ClCompile Include="PlayerBullet.cpp">
       <Filter>CPPファイル</Filter>
     </ClCompile>
+    <ClCompile Include="GameTitle.cpp">
+      <Filter>CPPファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="GameClear.cpp">
+      <Filter>CPPファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -154,6 +160,12 @@
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="PlayerBullet.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameTitle.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameClear.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>

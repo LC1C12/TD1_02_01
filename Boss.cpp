@@ -656,3 +656,8 @@ void Boss::Draw()
 	);
 
 }
+
+bool Boss::IsDead() const
+{
+	return hp <= 0;
+}
