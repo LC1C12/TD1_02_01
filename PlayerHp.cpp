@@ -62,3 +62,8 @@ void PlayerHp::Draw()
 		kFillModeWireFrame
 	);
 }
+
+bool PlayerHp::IsDead() const
+{
+	return hpRate_ <= 0.0f;
+}

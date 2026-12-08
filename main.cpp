@@ -8,6 +8,7 @@
 #include "PlayerBullet.h"
 #include "GameTitle.h"
 #include "GameClear.h"
+#include "GameOver.h"
 
 const char kWindowTitle[] = "1247_残力の反攻プロトコル";
 
@@ -60,6 +61,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 
 	// ゲームクリアの作成
 	GameClear gameClear;
+
+	// ゲームオーバーの作成
+	GameOver gameOver;
 
 	// ウィンドウの×ボタンが押されるまでループ
 	while (Novice::ProcessMessage() == 0)
@@ -138,9 +142,15 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			// プレイヤーの座標をボスに渡す
 			boss.Update(player.GetX(), player.GetY());
 
-			// ゲームクリア判定
-			if (boss.IsDead())
+			// ゲーム終了判定
+			if (playerHp.IsDead())
 			{
+				gameOver.Reset();
+				currentScene = SCENE_GAME_OVER;
+			}
+			else if (boss.IsDead())
+			{
+				gameClear.Reset();
 				currentScene = SCENE_GAME_CLEAR;
 			}
 
@@ -185,6 +195,40 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			break;
 		case SCENE_GAME_OVER:
 			// 更新処理
+			// ゲームオーバー画面の更新
+			gameOver.Update(keys, preKeys);
+
+			// SPACEキーで選択肢を決定
+			if (keys[DIK_SPACE] && !preKeys[DIK_SPACE])
+			{
+				switch (gameOver.GetSelectIndex())
+				{
+				case 0:
+					// もう一度プレイ
+					gameOver.Reset();
+
+					// ゲームデータの初期化（今後追加）
+
+					currentScene = SCENE_GAME_PLAY;
+					break;
+
+				case 1:
+					// タイトルに戻る
+					gameTitle.Reset();
+					gameOver.Reset();
+
+					// ゲームデータの初期化（今後追加）
+
+					currentScene = SCENE_TITLE;
+					break;
+
+				case 2:
+					// ゲームを終了
+					isGameEnd = true;
+					break;
+				}
+			}
+
 			break;
 		}
 
@@ -236,6 +280,9 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int)
 			break;
 		case SCENE_GAME_OVER:
 			// 描画処理
+			// ゲームオーバー画面の描画
+			gameOver.Draw();
+
 			break;
 		}
 

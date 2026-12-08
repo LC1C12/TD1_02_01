@@ -55,6 +55,9 @@
     <ClCompile Include="GameClear.cpp">
       <Filter>CPPファイル</Filter>
     </ClCompile>
+    <ClCompile Include="GameOver.cpp">
+      <Filter>CPPファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="C:\KamataEngine\DirectXGame\audio\Audio.h">
@@ -166,6 +169,9 @@
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
     <ClInclude Include="GameClear.h">
+      <Filter>ヘッダーファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameOver.h">
       <Filter>ヘッダーファイル</Filter>
     </ClInclude>
   </ItemGroup>
